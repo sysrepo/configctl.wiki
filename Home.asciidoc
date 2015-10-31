@@ -40,8 +40,8 @@ revert to an older version and have an up-to-date documentation on the config
 files and its options. Furthermore, the project's aim is for all of this to be
 done automatically via programs.
 
-At this point in time the configctl uses XML to store configuration data but we
-are aiming to replace this in the near future.
+At this point in time the configctl uses XML to store configuration data with
+limited GIT integration but we are aiming to improve this in the near future.
 
 == configctl command line utility
 
