@@ -1,0 +1,56 @@
+= Getting Started
+
+== How to configure development environment
+
+Setting up development environment is easy given that the only runtime
+dependancy for configctl is libyang. It is required to install
+link:https://github.com/CESNET/libyang[libyang] v0.3.4 either from
+link:https://github.com/CESNET/libyang/commit/952489bbc94c83e23afdd4a396114996efdc5c9a[source],
+or use packages available for your distribution. To name a few here are the
+pointers for link:https://github.com/openwrt-management/packages/blob/master/libyang/Makefile[OpenWrt]
+and link:https://aur.archlinux.org/packages/libyang-devel-git[Arch] distributions.
+
+Once libyang has been installed you can move on to configctl installation and
+setup. First clone the configctl repository:
+
+----
+git clone https://github.com/sysrepo/configctl.git
+cd configctl/build
+----
+
+Then in order to prepare configctl with default configuration run the
+following:
+
+----
+cmake ..
+----
+
+In case you want to use the link:http://www.swig.org/[Swig] bindings make sure
+to enable correct flags such as these:
+
+----
+# for Java
+cmake .. -DJAVA_BINDING=ON
+# for Python 2
+cmake .. -DPYTHON_BINDING="2"
+# for Python 3
+cmake .. -DPYTHON_BINDING="3"
+----
+
+After cmake configuration it is enough to run make:
+
+----
+make
+----
+
+You can run the link:https://github.com/sysrepo/configctl/tree/master/tests[tests] with ctest command:
+
+----
+ctest
+----
+
+To start using the configctl API take a look at the confictl
+link:https://github.com/sysrepo/configctl/blob/master/src/configctl.h[header]
+file. You will also find handy the
+link:https://www.youtube.com/channel/UCHtUITHOqePh27e2j6lynXQ[youtube] sysrepo
+channel with configctl examples.
