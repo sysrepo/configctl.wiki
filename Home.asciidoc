@@ -173,13 +173,42 @@ config_file = os.path.join(os.path.dirname(__file__), "../tests/config/hello.xml
 yang_file = os.path.join(os.path.dirname(__file__), "../tests/config/hello@2015-06-08.yin")
 yang_folder = os.path.join(os.path.dirname(__file__), "../tests/config")
 
-ctl_cnf = configctl.configctl_create()
+try:
+    ctx = configctl.configctl_create()
+    configctl.configctl_init(ctx, config_file, yang_file, yang_folder)
+except:
+    print("An error occured")
 
-rc = configctl.configctl_init(ctl_cnf, config_file, yang_file, yang_folder)
+try:
+    result = configctl.configctl_get_string(ctx, "hello/bar_error")
+except:
+    print("Success: Exception is thrown for geting non existing data!")
 
-result = configctl.configctl_get_string(ctl_cnf, "hello/foo")
+try:
+    configctl.configctl_set_int8(ctx, "hello/number8", 123456)
+except:
+    print("Success: Exception is thrown for seting integer out of range!")
 
-print(result)
+try:
+    configctl.configctl_set_int8(ctx, "hello/number8", 12)
+    result = configctl.configctl_get_int8(ctx, "hello/number8")
+except:
+    print("An error occured")
+else:
+    print("Succes: get hello/number8 ->" + str(result))
+
+try:
+    configctl.configctl_delete_element(ctx, "hello/foo")
+    result = configctl.configctl_get_int8(ctx, "hello/foo")
+except:
+    print("Success: Exception is thrown for trying to get a node which was previously deleted!")
+
+try:
+    configctl.configctl_destroy(ctx)
+except:
+    print("An error occured")
+else:
+    print("Succes: freed context")
 ----
 
 ----
@@ -192,13 +221,56 @@ config_file = os.path.join(os.path.dirname(__file__), "../tests/config/hello.xml
 yang_file = os.path.join(os.path.dirname(__file__), "../tests/config/hello@2015-06-08.yin")
 yang_folder = os.path.join(os.path.dirname(__file__), "../tests/config")
 
-ctl_cnf = configctl.configctl_create()
+try:
+    ctx = configctl.configctl_create()
+    configctl.configctl_init(ctx, config_file, yang_file, yang_folder)
+except:
+    print("An error occured")
 
-rc = configctl.configctl_init(ctl_cnf, config_file, yang_file, yang_folder)
+try:
+    result = configctl.configctl_get_string(ctx, "hello/foo")
+except:
+    print("An error occured")
+else:
+    print("Succes: get hello/foo -> " + result)
 
-result = configctl.configctl_get_string(ctl_cnf, "hello/foo")
+try:
+    result = configctl.configctl_get_string(ctx, "hello/bar_error")
+except:
+    print("Success: Exception is thrown for geting non existing data!")
 
-print(result)
+try:
+    result = configctl.configctl_get_string(ctx, "hello/bar")
+except:
+    print("An error occured")
+else:
+    print("Succes: get hello/bar -> " + result)
+
+try:
+    configctl.configctl_set_int8(ctx, "hello/number8", 123456)
+except:
+    print("Success: Exception is thrown for seting integer out of range!")
+
+try:
+    configctl.configctl_set_int8(ctx, "hello/number8", 12)
+    result = configctl.configctl_get_int8(ctx, "hello/number8")
+except:
+    print("An error occured")
+else:
+    print("Succes: get hello/number8 ->" + str(result))
+
+try:
+    configctl.configctl_delete_element(ctx, "hello/foo")
+    result = configctl.configctl_get_int8(ctx, "hello/foo")
+except:
+    print("Success: Exception is thrown for trying to get a node which was previously deleted!")
+
+try:
+    configctl.configctl_destroy(ctx)
+except:
+    print("An error occured")
+else:
+    print("Succes: freed context")
 ----
 
 == configctl Java example
@@ -207,13 +279,67 @@ Along with Python bindings we have also made the Java bindings as well. The
 sample code for Java is displayed here:
 
 ----
-public class main {
+public class swig_example_java {
 	public static void main(String argv[]) {
-		System.loadLibrary("configctl_java");
-		configctl ctx = configctl_java.configctl_create();
-		configctl_java.configctl_init(ctx, "../tests/config/hello.xml", "../tests/config/hello@2015-06-08.yin", "../tests/config");
-		String result = configctl_java.configctl_get_string(ctx, "hello/foo");
-		System.out.println(result);
+		System.loadLibrary("configctlJava");
+		configctl ctx = new configctl();
+		try {
+			configctlJava.initConfigctl(ctx, "../tests/config/hello.xml", "../tests/config/hello@2015-06-08.yin", "../tests/config");
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+
+		try {
+			String result = configctlJava.getConfigctlString(ctx, "hello/foo");
+			System.out.println("get hello/foo -> " + result);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+
+		try {
+			int result = configctlJava.getConfigctlInt32(ctx, "hello/bar_error");
+			System.out.println(result);
+		} catch (Exception e) {
+			System.out.println("Success: Exception is thrown for geting non existing data!");
+		}
+
+		try {
+			int result = configctlJava.getConfigctlInt32(ctx, "hello/bar");
+			System.out.println("get hello/bar -> " + result);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+
+		try {
+			configctlJava.setConfigctlInt8(ctx, "hello/number8", 123456);
+			int result = configctlJava.getConfigctlInt8(ctx, "hello/number8");
+			System.out.println(result);
+		} catch (Exception e) {
+			System.out.println("Success: Exception is thrown for seting integer out of range!");
+		}
+
+		try {
+			configctlJava.setConfigctlInt8(ctx, "hello/number8", 123);
+			int result = configctlJava.getConfigctlInt8(ctx, "hello/number8");
+			System.out.println("get hello/number8 -> " + result);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+
+		try {
+			configctlJava.deleteConfigctlElement(ctx, "hello/foo");
+			String result = configctlJava.getConfigctlString(ctx, "hello/foo");
+			System.out.println(result);
+		} catch (Exception e) {
+			System.out.println("Success: Exception is thrown for trying to get a node which was previously deleted!");
+		}
+
+		try {
+			configctlJava.destroyConfigctl(ctx);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+
 	}
 }
 ----
@@ -226,7 +352,6 @@ In order to use it build the project with Java suport like this:
 cd build
 cmake -DJAVA_BINDING=ON ..
 make
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/.
 javac -cp ".:Configctl.jar" swig_example_java.java
-java -cp ".:Configctl.jar" swig_example_java
+java -cp ".:Configctl.jar" -Djava.library.path=.  swig_example_java
 ----
