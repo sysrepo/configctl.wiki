@@ -145,7 +145,7 @@ In case you are using this link:https://github.com/sysrepo/configctl/blob/master
 ----
 gcc -I ../src -L . -lconfigctl example.c -o example
 export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
-./exmple
+./example
 ----
 
 == configctl Python examples
